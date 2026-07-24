@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的英文學習追蹤站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>英文學習追蹤與資源庫</h1>
+    <p>Consistency is the key to mastery.</p>
+  </header>
+
+  <main class="container">
+    <!-- 進度總覽區 -->
+    <section class="card overview-card">
+      <h2>學習進度總覽</h2>
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+      </div>
+      <p id="progressStats">已完成 0 / 0 個任務</p>
+    </section>
+
+    <!-- 每日學習任務區 -->
+    <section class="card tracker-card">
+      <h2>今日學習任務</h2>
+      <form id="todoForm">
+        <input type="text" id="todoInput" placeholder="輸入新的學習項目 (例如: 看 1 集 BBC 影片)..." required>
+        <button type="submit">新增</button>
+      </form>
+      <ul id="todoList" class="todo-list"></ul>
+    </section>
+
+    <!-- 學習資源庫 -->
+    <section class="card resource-card">
+      <h2>精選英文學習資源</h2>
+      <div class="resource-grid">
+        <div class="resource-item">
+          <span class="tag podcast">Podcast</span>
+          <h3>6 Minute English</h3>
+          <p>BBC 官方短時長 Podcast，適合利用通勤時間訓練聽力與累積單字。</p>
+          <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener">前往網站 &rarr;</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="tag dict">字典</span>
+          <h3>Cambridge Dictionary</h3>
+          <p>權威英漢/雙解線上字典，提供清晰的單字發音與道地例句。</p>
+          <a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">前往網站 &rarr;</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="tag tool">單字卡</span>
+          <h3>Anki Web</h3>
+          <p>強大的間隔重複（SRS）記憶卡工具，適合長期高效記憶單字。</p>
+          <a href="https://ankiweb.net/" target="_blank" rel="noopener">前往網站 &rarr;</a>
+        </div>
+
+        <div class="resource-item">
+          <span class="tag video">影片</span>
+          <h3>VoiceTube</h3>
+          <p>看影片學英文，附帶中英雙字幕與單字即時查功能。</p>
+          <a href="https://tw.voicetube.com/" target="_blank" rel="noopener">前往網站 &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 English Learning Tracker. Crafted with passion.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+:root {
+  --primary-color: #4a90e2;
+  --bg-color: #f4f7f6;
+  --card-bg: #ffffff;
+  --text-color: #333333;
+  --border-radius: 10px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+header {
+  background: linear-gradient(135deg, #4a90e2, #50e3c2);
+  color: white;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: -30px auto 40px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* 進度條樣式 */
+.progress-container {
+  background-color: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-bar {
+  height: 24px;
+  background-color: #4caf50;
+  width: 0%;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  line-height: 24px;
+  transition: width 0.4s ease;
+}
+
+/* 待辦事項清單 */
+#todoForm {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#todoInput {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.delete-btn {
+  background: #ff5252;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 資源區塊卡片網格 */
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.resource-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 15px;
+  position: relative;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.tag.podcast { background-color: #9c27b0; }
+.tag.dict { background-color: #2196f3; }
+.tag.tool { background-color: #ff9800; }
+.tag.video { background-color: #e91e63; }
+
+.resource-item a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 14px;
+}
+
+// 取得 DOM 元素
+const todoForm = document.getElementById('todoForm');
+const todoInput = document.getElementById('todoInput');
+const todoList = document.getElementById('todoList');
+const progressBar = document.getElementById('progressBar');
+const progressStats = document.getElementById('progressStats');
+
+// 從 localStorage 載入資料，若無資料則給予預設範例
+let todos = JSON.parse(localStorage.getItem('english_todos')) || [
+  { text: '完成單字卡 20 個', completed: false },
+  { text: '聽一集 6 Minute English', completed: true }
+];
+
+// 渲染任務與更新進度
+function render() {
+  todoList.innerHTML = '';
+  let completedCount = 0;
+
+  todos.forEach((todo, index) => {
+    const li = document.createElement('li');
+    li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+
+    li.innerHTML = `
+      <label>
+        <input type="checkbox" ${todo.completed ? 'checked' : ''} onchange="toggleTodo(${index})">
+        <span>${todo.text}</span>
+      </label>
+      <button class="delete-btn" onclick="deleteTodo(${index})">刪除</button>
+    `;
+
+    todoList.appendChild(li);
+
+    if (todo.completed) completedCount++;
+  });
+
+  // 計算並更新進度條
+  const total = todos.length;
+  const percent = total === 0 ? 0 : Math.round((completedCount / total) * 100);
+
+  progressBar.style.width = `${percent}%`;
+  progressBar.textContent = `${percent}%`;
+  progressStats.textContent = `已完成 ${completedCount} / ${total} 個任務`;
+
+  // 存入 localStorage
+  localStorage.setItem('english_todos', JSON.stringify(todos));
+}
+
+// 新增任務
+todoForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = todoInput.value.trim();
+  if (text) {
+    todos.push({ text, completed: false });
+    todoInput.value = '';
+    render();
+  }
+});
+
+// 切換完成狀態
+window.toggleTodo = function(index) {
+  todos[index].completed = !todos[index].completed;
+  render();
+};
+
+// 刪除任務
+window.deleteTodo = function(index) {
+  todos.splice(index, 1);
+  render();
+};
+
+// 初次載入
+render();
